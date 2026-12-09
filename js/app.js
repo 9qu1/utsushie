@@ -205,6 +205,7 @@ function renderBar() {
 function onState(st) {
   const prev = S ? S.phase : 'top';
   S = st;
+  if (prev === 'lobby' && st.phase !== 'lobby') window.kazoe?.('play'); // 遊ばれた回数
   document.body.classList.toggle('is-host', !!st.you.isHost);
   setPhase(st.phase);
   renderBar();
